@@ -28,8 +28,8 @@ const HINGLISH_PROMPT = "Hey JARVIS, yeh phone assistant ke liye ek voice comman
  * any language, detected. Kept here with the transcript screens, not in the Rust core:
  * it is what the recogniser is told, before anything reaches the brain.
  */
-export type SpeechLanguages = "en" | "en-hi" | "auto";
-export const SPEECH_LANGUAGES: SpeechLanguages[] = ["en", "en-hi", "auto"];
+export type SpeechLanguages = "en" | "en-hi" | "ru" | "auto";
+export const SPEECH_LANGUAGES: SpeechLanguages[] = ["en", "en-hi", "ru", "auto"];
 
 /** What each recogniser is told for a setting: Whisper's `language` (none: it detects),
  *  its prompt for a command and for a "Hey Jarvis" clip, and Chirp's language codes. The
@@ -40,6 +40,13 @@ export function speechOptions(languages: string | undefined): {
   wakePrompt: string;
   chirpLanguages: string[];
 } {
+  if (languages === "ru")
+    return {
+      whisperLanguage: "ru",
+      prompt: "Джарвис, голосовая команда для помощника на телефоне.",
+      wakePrompt: "Джарвис",
+      chirpLanguages: ["ru-RU"],
+    };
   if (languages === "en-hi")
     return {
       whisperLanguage: null,
