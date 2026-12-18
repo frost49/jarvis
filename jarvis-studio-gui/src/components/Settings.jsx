@@ -55,6 +55,11 @@ const SPEECH_LANGUAGE_OPTS = [
     hint: "Speech is written as English, even when a word isn't.",
   },
   {
+    value: "ru",
+    label: "Russian",
+    hint: "Russian speech is recognized as Russian and sent to the AI in Russian.",
+  },
+  {
     value: "en-hi",
     label: "English and Hindi",
     hint: "Hinglish is written in Roman letters, the way you'd type it: “torch on karo aur volume kam karo”.",
@@ -402,7 +407,7 @@ export default function Settings({
   );
   const [wakeWordOn, setWakeWordOn] = useState(sysInfo.wake_word !== false);
   const [ttsVoice, setTtsVoice] = useState(sysInfo.tts_voice ?? "");
-  const [speechLanguages, setSpeechLanguages] = useState(sysInfo.speech_languages || "en");
+  const [speechLanguages, setSpeechLanguages] = useState(sysInfo.speech_languages || "ru");
   const [handsFreeOn, setHandsFreeOn] = useState(sysInfo.hands_free === true);
   const [wakeSensitivity, setWakeSensitivity] = useState(
     normalizeWakeSensitivity(sysInfo.wake_sensitivity),
