@@ -18,7 +18,7 @@ android {
     namespace = "com.jarvis.app"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "com.jarvis.app"
+        applicationId = "com.jarvis.app.frost49"
         minSdk = 24
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
