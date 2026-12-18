@@ -801,16 +801,43 @@ export default function Settings({
               <option value={providerMode}>{providerName} (no key)</option>
             )}
           </select>
-          {["openrouter", "nvidia", "mistral"].includes(providerMode) && (
+          {providerMode === "openrouter" ? (
+            <More>
+              Auto uses OpenRouter&apos;s free models. To use a paid model, enter its exact model ID
+              below. Paid requests are charged to your OpenRouter balance. Choose a model that
+              supports tool calling for JARVIS&apos;s phone actions.
+            </More>
+          ) : ["nvidia", "mistral"].includes(providerMode) ? (
             <Warn>
               {providerName}&apos;s free models run on shared capacity and are often busy, so
               replies can be slow or fail.
             </Warn>
-          )}
+          ) : null}
         </Field>
       </Group>
 
       <Group title="Chat model">
+        {providerMode === "openrouter" ? (
+          <Field
+            label="OpenRouter model ID"
+            hint={
+              model === "auto"
+                ? "Leave blank for the free Auto choice, or paste an exact model ID from openrouter.ai/models. Paid models are billed to your OpenRouter balance."
+                : "This exact OpenRouter model will be used first. Check its price and tool-calling support in the OpenRouter model catalog."
+            }
+          >
+            <input
+              className="sp-input"
+              type="text"
+              value={model === "auto" ? "" : model}
+              onChange={(e) => setModel(e.target.value.trim() || "auto")}
+              placeholder="provider/model-name"
+              autoComplete="off"
+              spellCheck={false}
+              aria-label="OpenRouter model ID"
+            />
+          </Field>
+        ) : (
         <Field
           hint={
             model !== "auto"
@@ -856,6 +883,7 @@ export default function Settings({
             <Warn>None of your keys list {model} any more. Pick another model or Auto.</Warn>
           )}
         </Field>
+        )}
         {!(providerMode === "auto" && model === "auto") && (
           <Toggle
             label="Fall back when unavailable"
