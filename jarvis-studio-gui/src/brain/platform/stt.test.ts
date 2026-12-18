@@ -87,7 +87,7 @@ describe("isNoiseTranscript", () => {
   });
 
   it("screens an echo of every prompt a language setting uses", () => {
-    for (const languages of ["en", "en-hi", "auto"]) {
+    for (const languages of ["en", "en-hi", "ru", "auto"]) {
       const { prompt, wakePrompt } = speechOptions(languages);
       expect(isNoiseTranscript(prompt), prompt).toBe(true);
       // A wake echo has no greeting, so the wake check drops it; what's left after the
@@ -106,6 +106,15 @@ describe("Languages I speak", () => {
       chirpLanguages: ["en-US"],
     });
     expect(speechOptions("nonsense")).toEqual(speechOptions("en"));
+  });
+
+  it("uses Russian for Russian speech", () => {
+    expect(speechOptions("ru")).toMatchObject({
+      whisperLanguage: "ru",
+      chirpLanguages: ["ru-RU"],
+      wakePrompt: "Jarvis",
+    });
+    expect(isNoiseTranscript(speechOptions("ru").prompt)).toBe(true);
   });
 
   it("lets Whisper detect the language when more than English is spoken", () => {
