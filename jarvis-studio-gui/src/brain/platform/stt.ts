@@ -44,7 +44,7 @@ export function speechOptions(languages: string | undefined): {
     return {
       whisperLanguage: "ru",
       prompt: "Джарвис, голосовая команда для помощника на телефоне.",
-      wakePrompt: "Джарвис",
+      wakePrompt: "Jarvis",
       chirpLanguages: ["ru-RU"],
     };
   if (languages === "en-hi")
@@ -519,7 +519,7 @@ const HALLUCINATION_PHRASES = new Set([
 // The wake word may already be stripped, so match the prompt's tail. Each prompt
 // (speechOptions) can come back on near-silence.
 const PROMPT_ECHO =
-  /^(hey jarvis )?(a voice command for a phone assistant|yeh phone assistant ke liye ek voice command hai|ek voice command hai)$/;
+  /^(hey jarvis )?(a voice command for a phone assistant|yeh phone assistant ke liye ek voice command hai|ek voice command hai|голосовая команда для помощника на телефоне)$/;
 
 export function isNoiseTranscript(text: string): boolean {
   const norm = (text || "")
